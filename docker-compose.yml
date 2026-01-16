@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16
+    container_name: pg-learn
+    environment:
+      POSTGRES_USER: dev
+      POSTGRES_PASSWORD: dev
+      POSTGRES_DB: testdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./db/data:/var/lib/postgresql/data
+
+  python:
+    build: ./app
+    container_name: py-workspace
+    working_dir: /workspace
+    volumes:
+      - ./app:/workspace
+    tty: true
+    stdin_open: true
