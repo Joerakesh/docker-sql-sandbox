@@ -26,7 +26,7 @@ This is a dedicated workspace I built to learn how Python interacts with SQL wit
    Run this to start the Postgres database and prepare the Python environment.
 
 ```
-   docker compose up -d
+docker compose up -d
 ```
 
 2. Run the Code
